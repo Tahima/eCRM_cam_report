@@ -1,0 +1,5 @@
+{
+  "name": "campaign-reports",
+  "version": "0.1.0",
+  "description": "Generate the 3 eCRM campaign reports (daily raw report, live observation, call checkback) from a small per-campaign config"
+}

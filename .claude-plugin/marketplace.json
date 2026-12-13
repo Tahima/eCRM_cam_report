@@ -1,0 +1,7 @@
+{
+  "name": "campaign-reports",
+  "owner": { "name": "campaign-reports" },
+  "plugins": [
+    { "name": "campaign-reports", "source": "./", "description": "Generate the 3 eCRM campaign report SQL queries from a per-campaign config" }
+  ]
+}

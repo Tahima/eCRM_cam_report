@@ -1,0 +1,111 @@
+# Campaign report config: reproduces the original 3 hand-written reports.
+# Copy this file for a new campaign and change the ids and aliases.
+
+campaign_id = 161
+
+# custom    -> contact_date = :custom_date   (the tool asks for the date)
+# yesterday -> contact_date = CURRENT_DATE - 1
+# today     -> contact_date = CURRENT_DATE
+# range     -> contact_date BETWEEN date_from AND date_to
+date_filter = "custom"
+# date_from = "2025-01-21"
+# date_to   = "2025-01-23"
+
+# "Agency" column, chosen by region; regions in no rule get default_agency.
+default_agency = "IMSL"
+[[agency]]
+regions = ["Dhaka South", "Sylhet"]
+name = "Asiatic Trade Marketing Services Limited"
+[[agency]]
+regions = ["Khulna", "Barishal", "Rajshahi"]
+name = "Integrated Marketing Service Ltd."
+
+# ------------------------------------------------------------ Daily raw report
+[daily]
+# Every question pulled into the crosstab. Leave out to use only the ones below.
+questions = [1, 2, 22, 3, 4, 5, 7, 57, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+
+consumer_name_q  = 5
+dob_q            = 4    # "Consumer Age" = age(contact_date, answer::date)
+address_q        = 7
+occupation_q     = 57
+previous_brand_q = 22   # answer is an ecrm.sku_items id
+
+# Test / dummy users to leave out.
+excluded_user_ids = [10839, 21878, 21879, 28195, 21880, 21881, 21882, 21883, 24135,
+                     24693, 24698, 24701, 25059, 25060, 25061, 25063, 25065, 25412,
+                     25456, 25064, 25062]
+
+# Optional: adds the "Cluster Type" column.
+# cluster_table = "ecrm_tmp.luckies_cluster_id_list_161"
+
+[[daily.columns]]
+q = 10
+alias = "lifestyle_and_product_av"
+[[daily.columns]]
+q = 11
+alias = "asking_about_av_likeability"
+[[daily.columns]]
+q = 12
+alias = "asking_about_pack_likeability"
+[[daily.columns]]
+q = 13
+alias = "asking_about_trial"
+[[daily.columns]]
+q = 15
+alias = "asking_about_ptr_likeability"
+[[daily.columns]]
+q = 16
+alias = "asking_about_product_likeability"
+
+# ------------------------------------------------------------ Live observation
+[live_observation]
+campaign_id = 195   # only needed when it differs from the top-level campaign_id
+columns = [
+  { q = 1,  alias = "ra_correct_cluster" },
+  { q = 2,  alias = "ra_correct_attire" },
+  { q = 3,  alias = "shop_owner_permission" },
+  { q = 4,  alias = "exists_third_part_app" },
+  { q = 5,  alias = "choosing_correct_consumer_profile" },
+  { q = 6,  alias = "telling_about_derby" },
+  { q = 7,  alias = "telling_about_hollywood" },
+  { q = 8,  alias = "telling_about_pilot" },
+  { q = 9,  alias = "telling_about_derby_style" },
+  { q = 10, alias = "telling_about_derby_quality" },
+  { q = 11, alias = "telling_about_hollywood_quality" },
+  { q = 12, alias = "telling_about_pilot_quality" },
+  { q = 13, alias = "showing_av" },
+  { q = 14, alias = "asking_about_trial" },
+  { q = 15, alias = "telling_about_ptr" },
+  { q = 16, alias = "telling_about_bs" },
+  { q = 17, alias = "telling_about_bs_2" },
+  { q = 18, alias = "showing_bs_av" },
+  { q = 19, alias = "telling_about_bs_3" },
+]
+
+# ------------------------------------------------------------ Call checkback
+[call_checkback]
+campaign_id = 195
+columns = [
+  { q = 1,  alias = "receive_call" },
+  { q = 2,  alias = "continue_conversation" },
+  { q = 20, alias = "not_want_to_talk" },
+  { q = 3,  alias = "correct_consumer_name" },
+  { q = 4,  alias = "correct_consumer_age" },
+  { q = 5,  alias = "correct_primary_brand" },
+  { q = 6,  alias = "contacted_by_ra" },
+  { q = 7,  alias = "telling_about_derby" },
+  { q = 8,  alias = "telling_about_hollywood" },
+  { q = 9,  alias = "telling_about_pilot" },
+  { q = 10, alias = "telling_about_derby_style" },
+  { q = 11, alias = "telling_about_derby_quality" },
+  { q = 12, alias = "telling_about_hollywood_quality" },
+  { q = 13, alias = "telling_about_pilot_quality" },
+  { q = 14, alias = "showing_av" },
+  { q = 15, alias = "asking_about_trial" },
+  { q = 16, alias = "telling_about_ptr" },
+  { q = 17, alias = "telling_about_bs" },
+  { q = 18, alias = "telling_about_bs_2" },
+  { q = 19, alias = "showing_bs_av" },
+  { q = 21, alias = "telling_about_bs_3" },
+]
